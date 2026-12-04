@@ -8,10 +8,10 @@ import HeroIntro from './cinema/HeroIntro';
 import WaitlistSignup from './WaitlistSignup';
 
 const HIGHLIGHTS = [
-  { icon: FileText, text: 'Double-entry accounting' },
-  { icon: Box, text: 'Real-time inventory ledger' },
-  { icon: BarChart3, text: 'Purchase to payment chain' },
-  { icon: Shield, text: 'Multi-tenant isolation' },
+  { icon: FileText, label: 'Double-entry', desc: 'Every posting balances' },
+  { icon: Box, label: 'Live inventory', desc: 'Stock moves on documents' },
+  { icon: BarChart3, label: 'Full chain', desc: 'Purchase to payment' },
+  { icon: Shield, label: 'Multi-tenant', desc: 'Isolated by design' },
 ];
 
 export default function Hero() {
@@ -20,72 +20,90 @@ export default function Hero() {
       <Aurora />
       <div aria-hidden="true" className="grid-lines" />
 
-      <div className="relative mx-auto max-w-6xl px-6 pt-20 pb-10 sm:pt-28 sm:pb-16">
-        <div className="text-center">
-          <HeroIntro>
-            <div className="mb-8 inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-accent-wash px-4 py-2 text-[13px] font-semibold tracking-wide text-accent backdrop-blur">
-              <Sparkles aria-hidden="true" className="h-4 w-4" strokeWidth={2} />
-              Expected Q1 2027
+      <div className="relative mx-auto max-w-7xl px-6 pt-16 pb-10 sm:pt-20 sm:pb-14 lg:pt-24 lg:pb-16">
+        {/* ── Split: left text + right highlights ── */}
+        <div className="grid items-start gap-10 lg:grid-cols-[1fr_380px] lg:gap-16 xl:gap-20">
+
+          {/* Left column — headline, copy, CTA */}
+          <div>
+            <HeroIntro>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent-wash px-3.5 py-1.5 text-[12px] font-semibold uppercase tracking-wider text-accent backdrop-blur">
+                <Sparkles aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={2} />
+                Expected Q1 2027
+              </div>
+            </HeroIntro>
+
+            <SplitReveal
+              as="h1"
+              trigger="mount"
+              delay={0.12}
+              className="display-xl text-[clamp(2.4rem,5.5vw,4.2rem)] text-ink"
+              segments={[
+                'The ledger and the',
+                'warehouse,',
+                { text: 'telling the same story.', gradient: true },
+              ]}
+            />
+
+            <HeroIntro delay={0.45}>
+              <p className="mt-5 max-w-[52ch] text-[16px] leading-relaxed text-ink-secondary sm:text-[18px]">
+                {BRAND.name} is the business operating system where purchasing, inventory,
+                sales and accounting run on one double-entry spine.
+              </p>
+            </HeroIntro>
+
+            <HeroIntro delay={0.6}>
+              <div className="mt-7 max-w-md">
+                <WaitlistSignup
+                  variant="inline"
+                  heading=""
+                  description=""
+                />
+              </div>
+            </HeroIntro>
+
+            <HeroIntro delay={0.75}>
+              <a
+                href="#modules"
+                className="btn-ghost group mt-5 inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-[14px] font-medium text-ink"
+              >
+                See what we are building
+                <ArrowRight aria-hidden="true" className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
+              </a>
+            </HeroIntro>
+          </div>
+
+          {/* Right column — feature cards */}
+          <HeroIntro delay={0.5}>
+            <div className="grid grid-cols-2 gap-3">
+              {HIGHLIGHTS.map(({ icon: Icon, label, desc }) => (
+                <div
+                  key={label}
+                  className="group relative flex flex-col gap-2.5 rounded-2xl border border-rule bg-paper-raised/70 p-5 backdrop-blur transition-all duration-300 hover:border-accent/40 hover:shadow-[0_8px_30px_-8px_var(--glow-1)]"
+                >
+                  <span className="grid h-10 w-10 place-items-center rounded-xl border border-rule-strong bg-accent-wash text-accent transition-colors group-hover:bg-accent group-hover:text-accent-ink">
+                    <Icon aria-hidden="true" className="h-[18px] w-[18px]" strokeWidth={1.75} />
+                  </span>
+                  <div>
+                    <p className="text-[14px] font-semibold leading-tight text-ink">{label}</p>
+                    <p className="mt-0.5 text-[12px] leading-snug text-ink-tertiary">{desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* trust signal */}
+            <div className="mt-4 flex items-center gap-3 rounded-xl border border-rule bg-paper-raised/50 px-4 py-3 backdrop-blur">
+              <div className="h-8 w-8 shrink-0 rounded-lg bg-accent-wash grid place-items-center">
+                <span className="text-[14px] font-bold text-accent">M</span>
+              </div>
+              <div>
+                <p className="text-[13px] font-medium text-ink">Built for Indian businesses</p>
+                <p className="text-[11px] text-ink-tertiary">GST-ready, multi-currency, full audit trail</p>
+              </div>
             </div>
           </HeroIntro>
-
-          <SplitReveal
-            as="h1"
-            trigger="mount"
-            delay={0.15}
-            className="display-xl mx-auto text-[clamp(2.8rem,7vw,5.5rem)] text-ink"
-            segments={[
-              'The ledger and the warehouse,',
-              { text: 'telling the same story.', gradient: true },
-            ]}
-          />
-
-          <HeroIntro delay={0.5}>
-            <p className="measure mx-auto mt-8 text-[18px] leading-relaxed text-ink-secondary sm:text-[21px]">
-              {BRAND.name} is the business operating system where purchasing, inventory, sales and
-              accounting run on one double-entry spine. Stock moves only on a document that says why.
-              Every posting balances. Nothing is ever edited after it is posted.
-            </p>
-          </HeroIntro>
         </div>
-
-        <HeroIntro delay={0.7}>
-          <div className="mx-auto mt-14 max-w-xl">
-            <WaitlistSignup
-              variant="inline"
-              heading="Get early access"
-              description="Join the waitlist and be the first to try Merxso when we launch."
-            />
-          </div>
-        </HeroIntro>
-
-        <HeroIntro delay={0.9}>
-          <div className="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
-            {HIGHLIGHTS.map(({ icon: Icon, text }) => (
-              <div
-                key={text}
-                className="group flex flex-col items-center gap-3 rounded-2xl border border-rule bg-paper-raised/60 p-5 text-center backdrop-blur transition-all duration-300 hover:border-accent/40 hover:shadow-[0_0_30px_-8px_var(--accent)]"
-              >
-                <span className="grid h-11 w-11 place-items-center rounded-xl border border-rule-strong bg-accent-wash text-accent transition-colors group-hover:bg-accent group-hover:text-accent-ink">
-                  <Icon aria-hidden="true" className="h-5 w-5" strokeWidth={1.75} />
-                </span>
-                <p className="text-[13px] font-medium leading-tight text-ink-secondary">{text}</p>
-              </div>
-            ))}
-          </div>
-        </HeroIntro>
-
-        <HeroIntro delay={1.1}>
-          <div className="mt-14 text-center">
-            <a
-              href="#modules"
-              className="btn-ghost group inline-flex items-center gap-2 rounded-full px-7 py-3.5 text-[15px] font-medium text-ink"
-            >
-              See what we are building
-              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </a>
-          </div>
-        </HeroIntro>
       </div>
 
       <div aria-hidden="true" className="gold-line" />
