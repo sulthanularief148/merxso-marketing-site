@@ -1,0 +1,441 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────
+ *  Cinematic layer — Ivory & Gold edition
+ * ─────────────────────────────────────────────────────────────────────────
+ */
+
+/* ── Per-theme tokens ──────────────────────────────────────────────────── */
+
+:root, :root[data-theme='light'] {
+  color-scheme: light;
+
+  --paper: #FFFDF7;
+  --paper-raised: #FFFFFF;
+  --paper-sunken: #F7F3EB;
+
+  --ink: #1A1611;
+  --ink-secondary: #4A4035;
+  --ink-tertiary: #7A6F60;
+
+  --rule: #E8E0D4;
+  --rule-strong: #D4CABC;
+
+  --accent: #B8860B;
+  --accent-hover: #9A7209;
+  --accent-wash: #FBF5E8;
+  --accent-ink: #FFFFFF;
+  --accent-2: #D4A843;
+
+  --signal-stock: #8B7225;
+  --signal-ledger: #6B5D35;
+
+  --glow-1: rgba(184, 134, 11, 0.08);
+  --glow-2: rgba(212, 168, 67, 0.05);
+  --glow-3: rgba(184, 134, 11, 0.06);
+
+  --grad-start: #B8860B;
+  --aurora-opacity: 0.3;
+  --grain-opacity: 0.02;
+}
+
+.cinema {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.cinema ::selection {
+  background: color-mix(in srgb, var(--accent) 45%, transparent);
+  color: #fff;
+}
+
+/* ── Aurora — warm golden glow ────────────────────────────────────────── */
+
+.aurora {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.aurora__blob {
+  position: absolute;
+  width: 46vw;
+  height: 46vw;
+  min-width: 380px;
+  min-height: 380px;
+  border-radius: 999px;
+  filter: blur(70px);
+  opacity: var(--aurora-opacity, 0.4);
+  will-change: transform;
+}
+
+.aurora__blob--a {
+  top: -18%;
+  left: -8%;
+  background: radial-gradient(circle at 30% 30%, var(--glow-1), transparent 65%);
+  animation: aurora-a 24s ease-in-out infinite alternate;
+}
+
+.aurora__blob--b {
+  top: -10%;
+  right: -12%;
+  background: radial-gradient(circle at 60% 40%, var(--glow-2), transparent 65%);
+  animation: aurora-b 28s ease-in-out infinite alternate;
+}
+
+.aurora__blob--c {
+  bottom: -30%;
+  left: 28%;
+  background: radial-gradient(circle at 50% 50%, var(--glow-3), transparent 65%);
+  animation: aurora-c 32s ease-in-out infinite alternate;
+}
+
+@keyframes aurora-a { to { transform: translate3d(12vw, 8vh, 0) scale(1.15); } }
+@keyframes aurora-b { to { transform: translate3d(-10vw, 12vh, 0) scale(0.9); } }
+@keyframes aurora-c { to { transform: translate3d(-8vw, -10vh, 0) scale(1.2); } }
+
+/* ── Texture ──────────────────────────────────────────────────────────── */
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: var(--grain-opacity, 0.04);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.grid-lines {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(var(--rule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000, transparent);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, #000, transparent);
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────── */
+
+.text-gradient {
+  background: linear-gradient(100deg, var(--grad-start) 0%, var(--accent) 50%, var(--accent-2) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.display-xl {
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+/* ── Spotlight card ───────────────────────────────────────────────────── */
+
+.spot {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, -200px) var(--my, -200px),
+    color-mix(in srgb, var(--accent) 22%, transparent),
+    transparent 65%
+  );
+}
+
+.spot:hover { border-color: var(--rule-strong); }
+.spot:hover::before { opacity: 1; }
+
+/* ── Border beam ──────────────────────────────────────────────────────── */
+
+@property --beam-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.beam { position: relative; border-radius: inherit; }
+
+.beam::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0 70%,
+    var(--accent-2) 82%,
+    var(--accent) 92%,
+    transparent 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: beam-spin 6s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes beam-spin { to { --beam-angle: 360deg; } }
+
+/* ── Buttons — gold primary ──────────────────────────────────────────── */
+
+.btn-glow {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transition: opacity 0.2s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-glow:hover { opacity: 0.92; }
+
+.cinema .btn-glow {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  color: #FFFDF7;
+  background: linear-gradient(135deg, #D4A843 0%, #B8860B 50%, #9A7209 100%);
+  box-shadow:
+    0 0 0 1px rgba(212, 168, 67, 0.4) inset,
+    0 10px 40px -8px var(--glow-1),
+    0 2px 10px -2px var(--glow-2);
+}
+
+.cinema .btn-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+  transform: translateX(-120%);
+}
+
+.cinema .btn-glow:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 0 0 1px rgba(212, 168, 67, 0.5) inset,
+    0 16px 50px -8px var(--glow-1),
+    0 4px 16px -2px var(--glow-2);
+}
+
+.cinema .btn-glow:hover::after {
+  transform: translateX(120%);
+  transition: transform 0.8s ease;
+}
+
+
+.btn-ghost {
+  border: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--paper-raised) 60%, transparent);
+  backdrop-filter: blur(8px);
+  transition: border-color 0.25s ease, background 0.25s ease;
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--paper-raised));
+}
+
+/* ── Marquee ─────────────────────────────────────────────────────────── */
+
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 48s linear infinite;
+}
+
+.marquee:hover .marquee__track { animation-play-state: paused; }
+.marquee--reverse .marquee__track { animation-direction: reverse; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* ── Small ambient motion ────────────────────────────────────────────── */
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.8); opacity: 0.7; }
+  100% { transform: scale(2.2); opacity: 0; }
+}
+
+.pulse-dot { position: relative; }
+
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: currentColor;
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@keyframes float-y { 50% { transform: translateY(-8px); } }
+.float-y { animation: float-y 6s ease-in-out infinite; }
+
+/* Wordmark flow — golden gradient */
+.wordmark-flow {
+  background: linear-gradient(
+    100deg,
+    var(--accent) 0%,
+    var(--accent-2) 25%,
+    var(--signal-stock) 50%,
+    var(--accent-2) 75%,
+    var(--accent) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 35%, transparent 100%);
+  animation: wordmark-flow 9s linear infinite;
+}
+
+@keyframes wordmark-flow { to { background-position: -200% 0; } }
+
+@supports (animation-timeline: view()) {
+  .wordmark-flow {
+    animation: wordmark-flow 9s linear infinite, wordmark-rise linear both;
+    animation-timeline: auto, view();
+    animation-range: normal, entry 0% cover 45%;
+  }
+}
+
+@keyframes wordmark-rise {
+  from { opacity: 0; transform: translateY(35%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordmark-flow { animation: none; }
+}
+
+/* ── Hero showcase ───────────────────────────────────────────────────── */
+
+
+.showcase-frame {
+  box-shadow:
+    0 50px 100px -30px color-mix(in srgb, var(--accent) 25%, transparent),
+    0 30px 60px -30px rgb(0 0 0 / 0.3);
+  will-change: transform;
+}
+
+.showcase-card {
+  box-shadow:
+    0 24px 48px -16px rgb(0 0 0 / 0.25),
+    0 0 0 1px color-mix(in srgb, var(--accent) 12%, transparent);
+  will-change: transform;
+}
+
+.showcase-glow {
+  position: absolute;
+  inset: 12% 6% 10%;
+  z-index: -1;
+  border-radius: 40%;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--accent) 35%, transparent),
+    color-mix(in srgb, var(--accent-2) 15%, transparent) 60%,
+    transparent
+  );
+  filter: blur(40px);
+  opacity: 0.6;
+}
+
+/* ── Theme toggle ────────────────────────────────────────────────────── */
+
+.theme-toggle-icon {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.theme-toggle-icon[data-shown='false'] {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.4);
+}
+
+/* ── Glass — warm tint ───────────────────────────────────────────────── */
+
+.glass {
+  background: color-mix(in srgb, var(--paper-raised) 52%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--rule-strong) 75%, transparent);
+  box-shadow:
+    0 12px 40px -14px var(--glow-1),
+    0 1px 0 0 color-mix(in srgb, #fff 8%, transparent) inset;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass { background: color-mix(in srgb, var(--paper-raised) 96%, transparent); }
+}
+
+.glass-menu {
+  background: color-mix(in srgb, var(--paper-raised) 93%, transparent);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--rule-strong) 80%, transparent);
+  box-shadow:
+    0 24px 60px -18px var(--glow-1),
+    0 1px 0 0 color-mix(in srgb, #fff 8%, transparent) inset;
+}
+
+/* ── Load-time helpers ───────────────────────────────────────────────── */
+
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+
+@media (max-width: 767px) {
+  .aurora__blob--c { display: none; }
+}
+
+/* ── CSS-only entrances ──────────────────────────────────────────────── */
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(110%) rotate(4deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.word-in {
+  animation: word-in 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--d, 0s);
+}
+
+/* ── Gold decorative line ────────────────────────────────────────────── */
+
+.gold-line {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent);
+}

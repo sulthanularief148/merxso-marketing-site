@@ -1,0 +1,26 @@
+{
+  "markets": {
+    "IN": { "label": "India", "currency": "INR", "locale": "en-IN", "defaultInterval": "ANNUAL" },
+    "ROW": { "label": "Global", "currency": "USD", "locale": "en-US", "defaultInterval": "MONTHLY" }
+  },
+  "tiers": [
+    { "code": "STARTER", "name": "Starter", "includedSeats": 3, "maxUsers": 15, "maxBranches": 2, "quoteOnly": false },
+    { "code": "PROFESSIONAL", "name": "Professional", "includedSeats": 5, "maxUsers": 25, "maxBranches": 5, "quoteOnly": false },
+    { "code": "BUSINESS", "name": "Business", "includedSeats": 10, "maxUsers": 50, "maxBranches": 15, "quoteOnly": false },
+    { "code": "ENTERPRISE", "name": "Enterprise", "includedSeats": 25, "maxUsers": 125, "maxBranches": 100, "quoteOnly": true }
+  ],
+  "prices": {
+    "IN": {
+      "STARTER": { "monthly": "699", "annual": "6999", "seatMonthly": "149", "seatAnnual": "1499" },
+      "PROFESSIONAL": { "monthly": "1299", "annual": "10999", "seatMonthly": "149", "seatAnnual": "1499" },
+      "BUSINESS": { "monthly": "2599", "annual": "21999", "seatMonthly": "129", "seatAnnual": "1299" },
+      "ENTERPRISE": { "monthly": "6999", "annual": "59999", "seatMonthly": "99", "seatAnnual": "999" }
+    },
+    "ROW": {
+      "STARTER": { "monthly": "29", "annual": "290", "seatMonthly": "6", "seatAnnual": "60" },
+      "PROFESSIONAL": { "monthly": "69", "annual": "690", "seatMonthly": "6", "seatAnnual": "60" },
+      "BUSINESS": { "monthly": "149", "annual": "1490", "seatMonthly": "5", "seatAnnual": "50" },
+      "ENTERPRISE": { "monthly": "349", "annual": "3490", "seatMonthly": "4", "seatAnnual": "40" }
+    }
+  }
+}
